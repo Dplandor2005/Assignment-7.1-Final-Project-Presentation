@@ -1,0 +1,103 @@
+/* MindMate Styles — clean and modern dark theme for productivity apps */
+:root{
+  --bg:#0b1220;
+  --card:#121a2b;
+  --muted:#93a1b1;
+  --text:#e6edf3;
+  --accent:#4f8cff;
+  --accent-2:#7bd389;
+  --danger:#ff6b6b;
+  --shadow:0 10px 30px rgba(0,0,0,.25);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  background: radial-gradient(1200px 600px at 10% -10%, #14213d 20%, transparent 60%),
+              radial-gradient(1200px 600px at 110% -10%, #0b132b 10%, transparent 60%),
+              var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+.site-header,.site-footer{
+  text-align:center;
+  padding:24px 16px;
+}
+.site-header h1{margin:0;font-size:2.2rem;letter-spacing:.5px}
+.tagline{margin:.25rem 0 0;color:var(--muted)}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:16px;
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius);
+  box-shadow: var(--shadow);
+  padding:20px;
+  margin:18px 0;
+  backdrop-filter: blur(6px);
+}
+
+.grid.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:800px){
+  .grid.two,.grid.three{grid-template-columns:1fr}
+}
+
+label span{display:block;margin-bottom:6px;color:var(--muted);font-size:.9rem}
+input,select,textarea{
+  width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:#0c1628;color:var(--text);outline:none;
+}
+input::placeholder,textarea::placeholder{color:#8a94a6}
+textarea{resize:vertical}
+
+.actions{display:flex;gap:10px;margin-top:10px}
+.btn{
+  border:none;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#1b2742;color:var(--text);box-shadow: var(--shadow);
+  transition:.2s transform,.2s background;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#7aa5ff)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.18)}
+.btn.small{padding:8px 10px;font-size:.9rem}
+.import-label{display:inline-flex;align-items:center;gap:8px}
+
+.hint{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+.flex{display:flex;gap:12px}
+.flex.between{justify-content:space-between}
+.flex.center{align-items:center}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.task-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+
+.task{
+  display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;
+  background:#0f1830;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;
+}
+.task.done{opacity:.7}
+.task .title{font-weight:600}
+.task .meta{color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;margin-left:6px;background:#152447;color:var(--text)}
+.badge.high{background:linear-gradient(135deg,#ff9a9e,#f6416c)}
+.badge.medium{background:linear-gradient(135deg,#f6d365,#fda085)}
+.badge.low{background:linear-gradient(135deg,#5ee7df,#b490ca)}
+
+.task .controls{display:flex;gap:6px}
+.task .controls .icon-btn{
+  border:none;background:transparent;color:var(--text);cursor:pointer;font-size:1rem;padding:6px;border-radius:8px;
+}
+.task.overdue{border-color: rgba(255,107,107,.6)}
+kbd{background:#0b162c;border:1px solid rgba(255,255,255,.2);padding:2px 6px;border-radius:6px}
+
+canvas{width:100%;height:auto;background:#0c1628;border-radius:12px;border:1px solid rgba(255,255,255,.08);}
